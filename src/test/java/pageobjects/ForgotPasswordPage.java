@@ -1,0 +1,19 @@
+package pageobjects;
+
+import io.qameta.allure.Step;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class ForgotPasswordPage extends BasePage {
+
+    private By loginLink = By.cssSelector("#root > div > main > div > div > p > a");
+
+    public ForgotPasswordPage(WebDriver driver) {
+        super(driver);
+    }
+
+    @Step("Нажать ссылку 'Войти'")
+    public void clickLoginLink() {
+        click(loginLink);
+    }
+}
