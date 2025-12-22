@@ -6,10 +6,10 @@ import org.openqa.selenium.WebDriver;
 
 public class ProfilePage extends BasePage {
 
-    private By constructorLink = By.cssSelector("#root > div > header > nav > ul > li:nth-child(1) > a");
-    private By orderHistoryLink = By.cssSelector("#root > div > main > div > nav > ul > li:nth-child(2) > a");
-    private By logoutButton = By.cssSelector("#root > div > main > div > nav > ul > li:nth-child(3) > button");
-    private By profileTitle = By.xpath("//a[contains(@class, 'Account_link_active')]");
+    private By constructorLink = By.xpath(".//a[contains(@href, '/') and text()='Конструктор']");
+    private By orderHistoryLink = By.xpath(".//a[contains(@href, '/feed')]");
+    private By logoutButton = By.xpath(".//button[text()='Выход']");
+    private By profileTitle = By.xpath(".//a[contains(@class, 'Account_link_active')]");
 
     public ProfilePage(WebDriver driver) {
         super(driver);

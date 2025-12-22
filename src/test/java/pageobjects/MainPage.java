@@ -10,23 +10,23 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 public class MainPage extends BasePage {
 
     // Локаторы
-    private By loginButton = By.cssSelector("#root > div > main > section.BurgerConstructor_basket__29Cd7.mt-25 > div > button");
-    private By profileButton = By.cssSelector("#root > div > header > nav > a");
-    private By orderButton = By.cssSelector("#root > div > main > section.BurgerConstructor_basket__29Cd7.mt-25 > div > button");
-    private By constructorHeader = By.cssSelector("#root > div > main > section.BurgerIngredients_ingredients__1N8v2 > h1");
+    private By loginButton = By.xpath(".//button[text()='Войти в аккаунт']");
+    private By profileButton = By.xpath(".//a[@href='/account']");
+    private By orderButton = By.xpath(".//button[contains(text(), 'Оформить заказ')]");
+    private By constructorHeader = By.xpath(".//h1[text()='Соберите бургер']");
 
     // Табы конструктора
-    private By bunsTab = By.cssSelector("#root > div > main > section.BurgerIngredients_ingredients__1N8v2 > div:nth-child(2) > div:nth-child(1)");
-    private By saucesTab = By.cssSelector("#root > div > main > section.BurgerIngredients_ingredients__1N8v2 > div:nth-child(2) > div:nth-child(2)");
-    private By fillingsTab = By.cssSelector("#root > div > main > section.BurgerIngredients_ingredients__1N8v2 > div:nth-child(2) > div:nth-child(3)");
+    private By bunsTab = By.xpath(".//span[text()='Булки']/parent::div");
+    private By saucesTab = By.xpath(".//span[text()='Соусы']/parent::div");
+    private By fillingsTab = By.xpath(".//span[text()='Начинки']/parent::div");
 
-    private By activeTab = By.cssSelector("#root > div > main > section.BurgerIngredients_ingredients__1N8v2 > div:nth-child(2) > div.tab_tab__1SPyG.tab_tab_type_current__2BEPc.pt-4.pr-10.pb-4.pl-10.noselect");
-    private By ingredientsContainer = By.cssSelector("#root > div > main > section.BurgerIngredients_ingredients__1N8v2 > div.BurgerIngredients_ingredients__menuContainer__Xu3Mo");
+    private By activeTab = By.xpath(".//div[contains(@class, 'tab_tab_type_current__2BEPc')]");
+    private By ingredientsContainer = By.xpath(".//div[contains(@class, 'BurgerIngredients_ingredients__menuContainer__')]");
 
     // Элементы для скролла
-    private By bunsSection = By.xpath("//h2[text()='Булки']");
-    private By saucesSection = By.xpath("//h2[text()='Соусы']");
-    private By fillingsSection = By.xpath("//h2[text()='Начинки']");
+    private By bunsSection = By.xpath(".//h2[text()='Булки']");
+    private By saucesSection = By.xpath(".//h2[text()='Соусы']");
+    private By fillingsSection = By.xpath(".//h2[text()='Начинки']");
 
     public MainPage(WebDriver driver) {
         super(driver);
@@ -145,7 +145,6 @@ public class MainPage extends BasePage {
                 return 0.0;
             }
         } catch (Exception e) {
-            System.err.println("Ошибка при получении позиции скроллера: " + e.getMessage());
             return 0.0;
         }
     }
@@ -187,7 +186,6 @@ public class MainPage extends BasePage {
                 return 0.0;
             }
         } catch (Exception e) {
-            System.err.println("Ошибка при получении позиции элемента: " + e.getMessage());
             return 0.0;
         }
     }

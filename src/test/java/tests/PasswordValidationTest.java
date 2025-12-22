@@ -39,11 +39,8 @@ public class PasswordValidationTest extends BaseTest {
 
         registerPage.clickRegisterButton();
 
-        try {
-            Thread.sleep(1000); // Краткая пауза для стабильности теста
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        // Заменяем Thread.sleep на явное ожидание
+        registerPage.waitForPasswordError();
 
         Assertions.assertTrue(registerPage.isPasswordErrorVisible(),
                 "Сообщение 'Некорректный пароль' должно отображаться под полем 'Пароль'");
@@ -80,6 +77,8 @@ public class PasswordValidationTest extends BaseTest {
             registerPage.setPassword(password);
 
             registerPage.clickRegisterButton();
+
+            registerPage.waitForPasswordError();
 
             Assertions.assertTrue(registerPage.isPasswordErrorVisible(),
                     "Ошибка должна отображаться для пароля длиной " + password.length() + " символов: '" + password + "'");

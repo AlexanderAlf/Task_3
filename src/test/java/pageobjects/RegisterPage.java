@@ -3,15 +3,16 @@ package pageobjects;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 public class RegisterPage extends BasePage {
 
-    private By nameField = By.cssSelector("#root > div > main > div > form > fieldset:nth-child(1) > div > div > input");
-    private By emailField = By.cssSelector("#root > div > main > div > form > fieldset:nth-child(2) > div > div > input");
-    private By passwordField = By.cssSelector("#root > div > main > div > form > fieldset:nth-child(3) > div > div > input");
-    private By registerButton = By.cssSelector("#root > div > main > div > form > button");
-    private By loginLink = By.cssSelector("#root > div > main > div > div > p > a");
-    private By passwordError = By.xpath("//p[contains(@class, 'input__error') and contains(text(), 'Некорректный пароль')]");
+    private By nameField = By.xpath(".//label[text()='Имя']/following-sibling::input");
+    private By emailField = By.xpath(".//label[text()='Email']/following-sibling::input");
+    private By passwordField = By.xpath(".//label[text()='Пароль']/following-sibling::input");
+    private By registerButton = By.xpath(".//button[text()='Зарегистрироваться']");
+    private By loginLink = By.xpath(".//a[text()='Войти']");
+    private By passwordError = By.xpath(".//p[contains(@class, 'input__error') and contains(text(), 'Некорректный пароль')]");
 
     public RegisterPage(WebDriver driver) {
         super(driver);
@@ -76,5 +77,10 @@ public class RegisterPage extends BasePage {
     @Step("Проверить, что остались на странице регистрации")
     public boolean isRegisterPageDisplayed() {
         return driver.getCurrentUrl().contains("/register") && isElementVisible(registerButton);
+    }
+
+    @Step("Ожидание появления ошибки пароля")
+    public void waitForPasswordError() {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(passwordError));
     }
 }

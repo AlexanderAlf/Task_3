@@ -24,9 +24,6 @@ public class UserAPI {
                 .when()
                 .post(API_URL + REGISTER_ENDPOINT);
 
-        System.out.println("Register response code: " + response.statusCode());
-        System.out.println("Register response body: " + response.body().asString());
-
         if (response.statusCode() == 200) {
             // Извлекаем данные из ответа вручную
             String accessToken = response.path("accessToken");
@@ -49,7 +46,6 @@ public class UserAPI {
     @Step("Удаление пользователя через API")
     public static boolean deleteUser(String accessToken) {
         if (accessToken == null || accessToken.isEmpty()) {
-            System.err.println("Access token is null or empty");
             return false;
         }
 
@@ -59,12 +55,8 @@ public class UserAPI {
                     .when()
                     .delete(API_URL + USER_ENDPOINT);
 
-            System.out.println("Delete response code: " + response.statusCode());
-            System.out.println("Delete response body: " + response.body().asString());
-
             return response.statusCode() == 202;
         } catch (Exception e) {
-            System.err.println("Ошибка при удалении пользователя: " + e.getMessage());
             return false;
         }
     }
@@ -81,9 +73,6 @@ public class UserAPI {
                 .body(requestBody)
                 .when()
                 .post(API_URL + LOGIN_ENDPOINT);
-
-        System.out.println("Login response code: " + response.statusCode());
-        System.out.println("Login response body: " + response.body().asString());
 
         if (response.statusCode() == 200) {
             String accessToken = response.path("accessToken");
@@ -106,7 +95,6 @@ public class UserAPI {
     @Step("Выход пользователя через API")
     public static boolean logout(String refreshToken) {
         if (refreshToken == null || refreshToken.isEmpty()) {
-            System.err.println("Refresh token is null or empty");
             return false;
         }
 
@@ -117,9 +105,6 @@ public class UserAPI {
                 .body(body)
                 .when()
                 .post(API_URL + LOGOUT_ENDPOINT);
-
-        System.out.println("Logout response code: " + response.statusCode());
-        System.out.println("Logout response body: " + response.body().asString());
 
         return response.statusCode() == 200;
     }

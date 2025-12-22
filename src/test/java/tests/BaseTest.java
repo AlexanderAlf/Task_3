@@ -30,7 +30,6 @@ public abstract class BaseTest {
         testUser = UserAPI.createUser(email, password, name);
         if (testUser == null) {
             testUser = new UserData(email, password, name);
-            System.out.println("Создан локальный пользователь для UI тестов: " + email);
         }
         return testUser;
     }
@@ -39,12 +38,8 @@ public abstract class BaseTest {
     protected void deleteTestUser() {
         if (testUser != null && testUser.getAccessToken() != null && !testUser.getAccessToken().isEmpty()) {
             try {
-                boolean deleted = UserAPI.deleteUser(testUser.getAccessToken());
-                if (deleted) {
-                    System.out.println("Пользователь удален через API");
-                }
+                UserAPI.deleteUser(testUser.getAccessToken());
             } catch (Exception e) {
-                System.err.println("Ошибка при удалении пользователя: " + e.getMessage());
             }
         }
     }

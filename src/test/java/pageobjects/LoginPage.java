@@ -6,11 +6,11 @@ import org.openqa.selenium.WebDriver;
 
 public class LoginPage extends BasePage {
 
-    private By emailField = By.xpath("//input[@type='text']");
-    private By passwordField = By.xpath("//input[@type='password']");
-    private By loginButton = By.xpath("//button[text()='Войти']");
-    private By registerLink = By.cssSelector("#root > div > main > div > div > p.undefined.text.text_type_main-default.text_color_inactive.mb-4 > a");
-    private By forgotPasswordLink = By.cssSelector("#root > div > main > div > div > p:nth-child(2) > a");
+    private By emailField = By.xpath(".//input[@type='text']");
+    private By passwordField = By.xpath(".//input[@type='password']");
+    private By loginButton = By.xpath(".//button[text()='Войти']");
+    private By registerLink = By.xpath(".//a[text()='Зарегистрироваться']");
+    private By forgotPasswordLink = By.xpath(".//a[text()='Восстановить пароль']");
 
     public LoginPage(WebDriver driver) {
         super(driver);

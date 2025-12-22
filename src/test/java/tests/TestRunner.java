@@ -15,7 +15,6 @@ public class TestRunner {
 
         for (String browser : browsers) {
             System.setProperty("browser", browser);
-            System.out.println("Running tests with browser: " + browser);
 
             runTests(RegistrationTest.class);
             runTests(LoginTest.class);
@@ -36,8 +35,5 @@ public class TestRunner {
         launcher.execute(request);
 
         TestExecutionSummary summary = listener.getSummary();
-        System.out.println("Tests found: " + summary.getTestsFoundCount());
-        System.out.println("Tests succeeded: " + summary.getTestsSucceededCount());
-        System.out.println("Tests failed: " + summary.getTestsFailedCount());
     }
 }

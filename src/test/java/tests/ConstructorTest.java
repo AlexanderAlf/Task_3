@@ -19,7 +19,6 @@ public class ConstructorTest extends BaseTest {
         mainPage.open();
 
         double initialScrollPosition = mainPage.getScrollPosition();
-        System.out.println("Начальная позиция скролла: " + initialScrollPosition);
 
         mainPage.clickSaucesTab();
 
@@ -27,7 +26,6 @@ public class ConstructorTest extends BaseTest {
                 "Таб 'Соусы' должен стать активным");
 
         double afterScrollPosition = mainPage.getScrollPosition();
-        System.out.println("Позиция скролла после клика: " + afterScrollPosition);
 
         Assertions.assertNotEquals(initialScrollPosition, afterScrollPosition, 5.0,
                 "Положение скроллера должно измениться при клике на таб 'Соусы'");
@@ -42,7 +40,6 @@ public class ConstructorTest extends BaseTest {
         mainPage.open();
 
         double initialScrollPosition = mainPage.getScrollPosition();
-        System.out.println("Начальная позиция скролла: " + initialScrollPosition);
 
         mainPage.clickFillingsTab();
 
@@ -50,7 +47,6 @@ public class ConstructorTest extends BaseTest {
                 "Таб 'Начинки' должен стать активным");
 
         double afterScrollPosition = mainPage.getScrollPosition();
-        System.out.println("Позиция скролла после клика: " + afterScrollPosition);
 
         Assertions.assertNotEquals(initialScrollPosition, afterScrollPosition, 5.0,
                 "Положение скроллера должно измениться при клике на таб 'Начинки'");
@@ -73,7 +69,6 @@ public class ConstructorTest extends BaseTest {
                 "После клика должен быть активен таб 'Соусы'");
 
         double scrollAfterSauces = mainPage.getScrollPosition();
-        System.out.println("Позиция скролла после перехода на соусы: " + scrollAfterSauces);
 
         mainPage.clickBunsTab();
 
@@ -81,7 +76,6 @@ public class ConstructorTest extends BaseTest {
                 "Таб 'Булки' должен стать активным");
 
         double scrollAfterBuns = mainPage.getScrollPosition();
-        System.out.println("Позиция скролла после возврата на булки: " + scrollAfterBuns);
 
         Assertions.assertNotEquals(scrollAfterSauces, scrollAfterBuns, 5.0,
                 "Положение скроллера должно измениться при клике на таб 'Булки'");
@@ -120,7 +114,6 @@ public class ConstructorTest extends BaseTest {
 
         for (int i = 1; i < scrollPositions.length; i++) {
             double difference = Math.abs(scrollPositions[i] - scrollPositions[i-1]);
-            System.out.println("Разница в скролле между позицией " + (i-1) + " и " + i + ": " + difference);
             Assertions.assertTrue(difference >= minDifference || difference <= -minDifference,
                     "Скролл должен изменяться при переходе между табами. Разница: " + difference);
         }

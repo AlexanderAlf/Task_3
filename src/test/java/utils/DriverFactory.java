@@ -14,7 +14,6 @@ public class DriverFactory {
     public static WebDriver createDriver(String browser, boolean headless) {
         WebDriver driver;
 
-        // можно закомментить следующую строку, если нужно тестировать в headless (вариант для CI/CD)
         headless = false;
 
         switch (browser.toLowerCase()) {
